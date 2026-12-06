@@ -1,0 +1,37 @@
+:root {
+  /* IEEE IES / PES ENET'Com SBJC — Architectural Paper & Ink System */
+  --pes-green: #005a2b;
+  --pes-green-soft: rgba(0, 90, 43, 0.1);
+  --ieee-blue: #004e7c;
+  --ieee-blue-soft: rgba(0, 78, 124, 0.1);
+  --ies-copper: #c85a17;
+  --ies-amber: #d9772b;
+  --ies-copper-soft: rgba(200, 90, 23, 0.12);
+  --gold: #b89225;
+
+  /* Light Architectural Surfaces */
+  --bg-paper: #f5f4f0;
+  --bg-muted: #ebeae4;
+  --bg-surface: #ffffff;
+  --ink: #111820;
+  --ink-secondary: #3e4a57;
+  --ink-muted: #667280;
+  --hairline: rgba(17, 24, 32, 0.11);
+
+  /* Deep Unified Cinema Surface */
+  --bg-cinema: #070a0d;
+  --bg-cinema-elevated: #121c25;
+  --ink-light: #f6f7f9;
+  --ink-light-muted: rgba(246, 247, 249, 0.72);
+  --hairline-light: rgba(246, 247, 249, 0.14);
+
+  /* Typography */
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Emil Kowalski Easing Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}

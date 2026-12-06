@@ -1,0 +1,212 @@
+.archive-section {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  min-height: 620px;
+  background: transparent;
+  color: var(--ink-light);
+  overflow: hidden;
+  user-select: none;
+}
+
+.archive-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 140, 72, 0.13) 0%, transparent 48%),
+    radial-gradient(circle at 72% 38%, rgba(232, 119, 34, 0.1) 0%, transparent 42%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  animation: ambientDrift 19s ease-in-out infinite;
+}
+
+.archive-top-hint {
+  position: absolute;
+  top: 28px;
+  left: clamp(20px, 5vw, 64px);
+  right: clamp(20px, 5vw, 64px);
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.archive-drag-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+}
+
+.archive-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: var(--persp, 1150px);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.archive-stage:active {
+  cursor: grabbing;
+}
+
+.archive-world {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.archive-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.orb-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cw, 170px);
+  height: calc(var(--cw, 170px) / 1.5);
+  margin-left: calc(var(--cw, 170px) / -2);
+  margin-top: calc(var(--cw, 170px) / -3);
+  transform-style: preserve-3d;
+}
+
+.orb-card.tall {
+  height: calc(var(--cw, 170px) * 1.25);
+  margin-top: calc(var(--cw, 170px) * -0.625);
+}
+
+.orb-card figure {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #0a0a0a;
+  transition: transform 0.5s ease;
+}
+
+.orb-card:hover figure {
+  transform: scale(1.05);
+}
+
+.orb-card figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orb-card figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--d, 0));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.archive-headline {
+  --hw: min(56vw, 640px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--hw);
+  margin-left: calc(var(--hw) / -2);
+  text-align: center;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 3.8vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 4px 36px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .archive-headline {
+    --hw: min(84vw, 360px);
+    font-size: clamp(24px, 6.4vw, 34px);
+  }
+}
+
+.archive-headline .inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+/* Lightbox */
+.archive-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(4, 6, 10, 0.86);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lightbox-card {
+  position: relative;
+  width: min(760px, 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0d141d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+}
+
+.lightbox-card img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+}
+
+.lightbox-caption {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lightbox-caption span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ies-amber);
+}
+
+.lightbox-caption small {
+  font-family: var(--font-mono);
+  color: var(--ink-dim);
+}

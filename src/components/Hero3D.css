@@ -1,0 +1,466 @@
+.hero3d-track {
+  position: relative;
+  height: 440vh;
+  background: #06090d;
+}
+
+.hero3d-chapter-anchor {
+  position: absolute;
+  top: 52%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.hero3d-stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #06090d;
+}
+
+.hero3d-corner-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 9;
+  background: linear-gradient(90deg, var(--pes-green) 0%, var(--ieee-blue) 68%, var(--ies-copper) 100%);
+}
+
+/* 2D Equilibrium Hand + Chapter Sphere Stage */
+.eq-2d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #06090d;
+  will-change: transform;
+}
+
+.eq-2d-video,
+.eq-2d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.eq-2d-canvas {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Ambient drifting light rays in the background */
+@keyframes raysDrift {
+
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: rotate(-22deg) scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: rotate(-19deg) scale(1.06);
+  }
+}
+
+.eq-ambient-rays {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: 24%;
+  height: 26vh;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg,
+      rgba(18, 137, 204, 0.22) 0%,
+      rgba(245, 155, 76, 0.26) 50%,
+      rgba(232, 119, 34, 0.34) 100%);
+  filter: blur(44px);
+  animation: raysDrift 7.5s ease-in-out infinite;
+}
+
+.eq-ambient-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+@keyframes sphereBreathe {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.028);
+  }
+}
+
+@keyframes plasmaSwirl {
+  0% {
+    transform: rotate(0deg) scale(1.1);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1.1);
+  }
+}
+
+.eq-2d-sphere-wrap {
+  position: absolute;
+  left: 53.4%;
+  top: 36.2%;
+  width: max(24.5vw, 46vh);
+  height: max(24.5vw, 46vh);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle, #000 60%, rgba(0, 0, 0, 0.65) 67%, transparent 73%);
+  mask-image: radial-gradient(circle, #000 60%, rgba(0, 0, 0, 0.65) 67%, transparent 73%);
+  will-change: transform;
+  animation: sphereBreathe 6s ease-in-out infinite;
+}
+
+.eq-sphere-plasma {
+  position: absolute;
+  inset: -10%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  background: conic-gradient(from 0deg,
+      rgba(18, 137, 204, 0.45),
+      transparent 35%,
+      rgba(245, 155, 76, 0.45) 60%,
+      transparent 88%,
+      rgba(18, 137, 204, 0.45));
+  filter: blur(18px);
+  animation: plasmaSwirl 14s linear infinite;
+}
+
+.eq-sphere-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 38px rgba(175, 225, 255, 0.28);
+}
+
+.eq-2d-sphere-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .eq-ambient-rays,
+  .eq-2d-sphere-wrap,
+  .eq-sphere-plasma {
+    animation: none;
+  }
+}
+
+/* Hero Overlay (Bottom-left, Equilibrium layout) */
+.hero3d-eq-overlay {
+  position: absolute;
+  left: clamp(20px, 5vw, 72px);
+  bottom: clamp(32px, 7vh, 72px);
+  z-index: 6;
+  max-width: 540px;
+  pointer-events: none;
+  will-change: opacity, transform;
+  color: var(--ink-light);
+}
+
+.eq-glass-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-light);
+  margin-bottom: 14px;
+}
+
+.eq-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+  color: #ffffff;
+}
+
+.eq-caption {
+  font-size: clamp(14.5px, 1.1vw, 16px);
+  line-height: 1.58;
+  color: var(--ink-light-muted);
+  max-width: 440px;
+  margin-bottom: 22px;
+}
+
+.eq-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ies-amber);
+}
+
+.eq-cue-line {
+  width: 34px;
+  height: 1.5px;
+  background: var(--ies-amber);
+}
+
+/* Full-Screen Pure White Shine Transition */
+.hero3d-portal-ripple {
+  position: absolute;
+  left: 53.4%;
+  top: 36.2%;
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: 50%;
+  z-index: 12;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle,
+      #ffffff 0%,
+      #ffffff 50%,
+      rgba(255, 255, 255, 0.94) 68%,
+      rgba(255, 255, 255, 0) 84%);
+  will-change: transform, opacity;
+}
+
+/* Team-section background revealed as extremities close around the arch */
+.hero3d-team-close-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-cinema);
+}
+
+.hero3d-team-close-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 38%, rgba(0, 153, 77, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 78% 62%, rgba(232, 119, 34, 0.13) 0%, transparent 44%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  animation: ambientDrift 16s ease-in-out infinite;
+}
+
+/* Chapter Intro Stage -> Contracts into Centered Arch */
+.hero3d-white-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f4f0 60%, #e7ece7 100%);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding: clamp(56px, 8vh, 96px) clamp(20px, 5vw, 64px);
+  will-change: opacity, clip-path;
+}
+
+.chapter-arch-inner {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding-top: 28px;
+  will-change: transform;
+}
+
+.chapter-reveal-item {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.hero3d-white-stage .section-label {
+  justify-content: flex-start;
+}
+
+.hero3d-white-stage .chapter-intro-title {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero3d-white-stage .chapter-intro-body {
+  margin-top: 16px;
+  font-size: clamp(13.5px, 1vw, 15px);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* 4 Corner Stats + Angled Callout Lines around the Arch */
+.arch-corner-stats {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.arch-stat {
+  position: absolute;
+  max-width: 230px;
+  color: #f3f2ed;
+}
+
+.arch-stat-tl {
+  top: 22%;
+  right: calc(62.5% + clamp(118px, 11vw + 18px, 195px));
+}
+
+.arch-stat-tr {
+  top: 22%;
+  left: calc(62.5% + clamp(118px, 11vw + 18px, 195px));
+  text-align: left;
+}
+
+.arch-stat-bl {
+  bottom: 18%;
+  right: calc(62.5% + clamp(118px, 11vw + 18px, 195px));
+}
+
+.arch-stat-br {
+  bottom: 18%;
+  left: calc(62.5% + clamp(118px, 11vw + 18px, 195px));
+  text-align: left;
+}
+
+.arch-stat-val {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.1vw, 28px);
+  line-height: 1.2;
+  color: var(--ies-amber);
+  margin-bottom: 6px;
+  animation: ambientFloat 5.5s ease-in-out infinite;
+}
+
+.arch-stat-tr .arch-stat-val,
+.arch-stat-tr .arch-stat-lbl {
+  animation-delay: -1.4s;
+}
+
+.arch-stat-bl .arch-stat-val,
+.arch-stat-bl .arch-stat-lbl {
+  animation-delay: -2.8s;
+}
+
+.arch-stat-br .arch-stat-val,
+.arch-stat-br .arch-stat-lbl {
+  animation-delay: -4.1s;
+}
+
+.arch-stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: rgba(243, 242, 237, 0.78);
+  animation: ambientFloat 5.5s ease-in-out infinite;
+}
+
+.arch-line {
+  position: absolute;
+  width: clamp(100px, 11vw, 175px);
+  height: 54px;
+  color: rgba(217, 119, 43, 0.65);
+  pointer-events: none;
+}
+
+.arch-line circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseDot 3s ease-in-out infinite;
+}
+
+.arch-line-tl {
+  top: 14px;
+  left: calc(100% + 12px);
+}
+
+.arch-line-tr {
+  top: 14px;
+  right: calc(100% + 12px);
+}
+
+.arch-line-bl {
+  bottom: 14px;
+  left: calc(100% + 12px);
+}
+
+.arch-line-br {
+  bottom: 14px;
+  right: calc(100% + 12px);
+}
+
+@media (max-width: 960px) {
+  .arch-line {
+    display: none;
+  }
+
+  .arch-stat-tl {
+    top: 10%;
+    left: 20px;
+    right: auto;
+  }
+
+  .arch-stat-tr {
+    top: 10%;
+    right: 20px;
+    left: auto;
+    text-align: right;
+  }
+
+  .arch-stat-bl {
+    bottom: 6%;
+    left: 20px;
+    right: auto;
+  }
+
+  .arch-stat-br {
+    bottom: 6%;
+    right: 20px;
+    left: auto;
+    text-align: right;
+  }
+}

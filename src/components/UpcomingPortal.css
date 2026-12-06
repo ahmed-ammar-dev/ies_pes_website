@@ -1,0 +1,227 @@
+.upcoming-track {
+  position: relative;
+  height: 360vh;
+  background: #050505;
+}
+
+.upcoming-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #050505;
+}
+
+/* Light veil matching Events section (#f5f8ef) that degrades smoothly to #050505 */
+.upcoming-light-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #f5f8ef;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.upcoming-intro-door {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  width: clamp(160px, 18vw, 240px);
+  height: 58vh;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  border-radius: 6px 6px 0 0;
+  border: 2px solid rgba(16, 20, 16, 0.25);
+  background: linear-gradient(180deg, #ffffff 0%, #e9ece4 100%);
+  box-shadow: 0 24px 60px rgba(16, 20, 16, 0.14);
+  pointer-events: none;
+  will-change: opacity, clip-path;
+}
+
+.upcoming-intro-walker {
+  position: absolute;
+  left: 50%;
+  bottom: 24vh;
+  width: 34px;
+  height: 76px;
+  z-index: 2;
+  opacity: 0;
+  color: #101410;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.walker-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Scroll-scrubbed portal video */
+.upcoming-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transform-origin: 50% 52%;
+  will-change: transform, opacity;
+}
+
+.upcoming-video,
+.upcoming-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  pointer-events: none;
+}
+
+.upcoming-canvas {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.upcoming-video-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(5, 5, 5, 0.35) 0%,
+      rgba(5, 5, 5, 0) 25%,
+      rgba(5, 5, 5, 0) 75%,
+      rgba(5, 5, 5, 0.92) 96%,
+      #050505 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(5, 5, 5, 0.78) 0%,
+      rgba(5, 5, 5, 0.28) 38%,
+      rgba(5, 5, 5, 0.2) 65%,
+      rgba(5, 5, 5, 0.76) 100%
+    );
+}
+
+/* Left-aligned threshold typography */
+.upcoming-threshold {
+  position: absolute;
+  left: clamp(24px, 5vw, 72px);
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 3;
+  max-width: 380px;
+  color: #fafafa;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.upcoming-threshold-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ies-amber);
+  margin-bottom: 12px;
+}
+
+.upcoming-threshold-title {
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #fafafa;
+  margin-bottom: 14px;
+}
+
+.upcoming-threshold-title span {
+  display: block;
+  white-space: nowrap;
+  color: rgba(250, 250, 250, 0.72);
+}
+
+.upcoming-threshold-sub {
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.55;
+  color: #a7a6a6;
+}
+
+/* Right-side Electrospark 2.0 Reveal balanced in the right third */
+.upcoming-right-reveal {
+  position: absolute;
+  right: clamp(24px, 4.2vw, 64px);
+  bottom: clamp(20px, 4vh, 42px);
+  z-index: 4;
+  width: min(400px, 31vw);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  will-change: transform, opacity;
+}
+
+.electrospark-copy {
+  padding-left: 16px;
+  border-left: 2px solid rgba(245, 185, 113, 0.65);
+}
+
+.electrospark-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: #f5b971;
+  margin-bottom: 10px;
+}
+
+.electrospark-caption {
+  font-family: var(--font-serif);
+  font-size: clamp(17.5px, 1.45vw, 22px);
+  line-height: 1.42;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(250, 250, 250, 0.94);
+}
+
+.electrospark-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%),
+    linear-gradient(to top, transparent 0%, #000 14%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%),
+    linear-gradient(to top, transparent 0%, #000 14%, #000 100%);
+  mask-composite: intersect;
+}
+
+.electrospark-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .upcoming-threshold {
+    top: 14%;
+    transform: none;
+    max-width: 90%;
+  }
+  .upcoming-right-reveal {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+  .electrospark-copy {
+    padding: 0 clamp(20px, 5vw, 40px);
+  }
+}

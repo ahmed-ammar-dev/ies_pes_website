@@ -1,0 +1,48 @@
+.ei-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  --pattern-shift: 0px;
+}
+
+.ei-backdrop.is-visible {
+  opacity: 1;
+}
+
+.ei-light-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #f5f8ef;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.ei-backdrop.is-light .ei-light-canvas {
+  opacity: 1;
+}
+
+/* User's attached isometric lattice pattern */
+.ei-iso-pattern {
+  position: absolute;
+  inset: -420px 0;
+  z-index: 1;
+  background-image: url('/images/iso-pattern.jpg');
+  background-size: 520px auto;
+  background-repeat: repeat;
+  transform: translate3d(0, var(--pattern-shift), 0);
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.09;
+  transition: opacity 0.45s ease, filter 0.45s ease;
+}
+
+.ei-backdrop.is-light .ei-iso-pattern {
+  filter: none;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+}

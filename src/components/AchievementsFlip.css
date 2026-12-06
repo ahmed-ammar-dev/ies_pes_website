@@ -1,0 +1,237 @@
+.ach-track {
+  position: relative;
+  height: 300vh;
+  background: transparent;
+}
+
+.ach-stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 100vh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 72px clamp(20px, 5vw, 72px) 48px;
+  perspective: 1400px;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink-light);
+}
+
+.ach-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 26% 42%, rgba(0, 153, 77, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 76% 58%, rgba(232, 119, 34, 0.12) 0%, transparent 45%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  animation: ambientDrift 17s ease-in-out infinite;
+}
+
+.ach-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.ach-header {
+  text-align: center;
+  margin-bottom: 40px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ach-title {
+  margin-top: 10px;
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.ach-sub {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: rgba(250, 250, 250, 0.65);
+}
+
+/* 4 cards in ONE horizontal row with zero gap initially (seamless banner) */
+.ach-row-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  max-width: min(1040px, 130vh);
+  margin: 0 auto;
+  perspective: 1500px;
+  will-change: transform;
+}
+
+.ach-unified-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(1.06) contrast(1.05) brightness(0.92);
+  box-shadow: 0 20px 44px rgba(0, 125, 62, 0.28);
+}
+
+.ach-unified-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 95, 45, 0.24) 0%,
+    rgba(6, 20, 14, 0.1) 52%,
+    rgba(0, 68, 32, 0.44) 100%
+  );
+}
+
+@media (max-width: 820px) {
+  .ach-track {
+    height: auto;
+  }
+  .ach-stage {
+    position: relative;
+    height: auto;
+  }
+  .ach-row-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ach-unified-banner {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ach-row-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ach-flip-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 401 / 630;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ach-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.ach-front {
+  background-color: #0b1218;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 16px;
+  border-radius: 0;
+  filter: saturate(1.06) contrast(1.05) brightness(0.92);
+  box-shadow: 0 20px 44px rgba(0, 125, 62, 0.28);
+}
+
+.ach-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 95, 45, 0.24) 0%,
+    rgba(6, 20, 14, 0.1) 52%,
+    rgba(0, 68, 32, 0.44) 100%
+  );
+}
+
+.ach-front.is-first {
+  border-radius: 14px 0 0 14px;
+}
+
+.ach-front.is-last {
+  border-radius: 0 14px 14px 0;
+}
+
+.ach-front-badge {
+  position: relative;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 7, 11, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ies-amber);
+}
+
+.ach-back {
+  transform: rotateY(180deg);
+  border-radius: 14px;
+  background: linear-gradient(160deg, #111922 0%, #090e14 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+}
+
+.ach-back::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ach-accent, var(--ies-amber));
+}
+
+.ach-back-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ach-year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ach-accent, var(--ies-amber));
+}
+
+.ach-award {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(250, 250, 250, 0.58);
+  margin-bottom: 6px;
+}
+
+.ach-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fafafa;
+  margin-bottom: 8px;
+}
+
+.ach-card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(250, 250, 250, 0.72);
+}
