@@ -205,6 +205,8 @@ export function FooterShipcraft() {
           IEEE IES / PES ENET&apos;Com SBJC
           <br />
           Engineering the future together.
+          <br />
+          Made by Ahmed Ammar
         </div>
 
         <img
