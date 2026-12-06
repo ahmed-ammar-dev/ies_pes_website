@@ -143,7 +143,7 @@ export function AchievementsFlip({ reducedMotion }: AchievementsFlipProps) {
             </span>
             <SplitText as="h2" text="Our Last Achievements" className="ach-title" />
             <p className="ach-sub">
-              Scroll to reveal our four latest honors.
+              Our four latest honors across IEEE IES &amp; PES.
             </p>
           </div>
 
@@ -180,11 +180,18 @@ export function AchievementsFlip({ reducedMotion }: AchievementsFlipProps) {
                   spotlightColor={`${item.accent}38`}
                   style={{ '--ach-accent': item.accent } as React.CSSProperties}
                 >
+                  {item.image && (
+                    <div
+                      className="ach-back-bg"
+                      style={{ backgroundImage: `url("${item.image}")` }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="ach-back-top">
                     <span className="ach-year">{item.year}</span>
                     <Award size={20} color={item.accent} strokeWidth={1.6} />
                   </div>
-                  <div>
+                  <div className="ach-back-content">
                     <div className="ach-award">{item.award}</div>
                     <h3 className="ach-card-title">{item.title}</h3>
                     <p className="ach-card-desc">{item.description}</p>

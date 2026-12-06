@@ -40,13 +40,28 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
     let alive = true;
 
     const buildFrameCache = async () => {
+      let readyDispatched = false;
+      const markReady = () => {
+        if (!readyDispatched) {
+          readyDispatched = true;
+          window.dispatchEvent(new CustomEvent('sbjc:hero-ready'));
+        }
+      };
+
+      let blobUrl: string | null = null;
       try {
+        // Fetch once into memory so all 48 seeks happen locally without network stalls
+        const res = await fetch(EQUILIBRIUM_VIDEO_URL);
+        if (!res.ok) throw new Error('Failed to fetch hero video');
+        const blob = await res.blob();
+        if (!alive) return;
+        blobUrl = URL.createObjectURL(blob);
+
         const probe = document.createElement('video');
-        probe.crossOrigin = 'anonymous';
         probe.muted = true;
         probe.playsInline = true;
         probe.preload = 'auto';
-        probe.src = EQUILIBRIUM_VIDEO_URL;
+        probe.src = blobUrl;
 
         await new Promise<void>((resolve, reject) => {
           probe.addEventListener('loadeddata', () => resolve(), { once: true });
@@ -68,15 +83,24 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
           });
           const bmp = await createImageBitmap(probe);
           frames.push(bmp);
-        }
 
-        if (alive && frames.length > 16) {
-          cacheReady = true;
-          canvas.width = frames[0].width;
-          canvas.height = frames[0].height;
+          // Draw first frame immediately and unblock preloader
+          if (i === 0 && alive) {
+            canvas.width = bmp.width;
+            canvas.height = bmp.height;
+            if (ctx2d) {
+              ctx2d.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+            }
+            canvas.style.opacity = '1';
+            cacheReady = true;
+            markReady();
+          }
         }
       } catch {
         // Fallback to lerped video scrubbing
+      } finally {
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        markReady();
       }
     };
 
@@ -295,7 +319,7 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
           <div className="eq-2d-sphere-wrap">
             <div className="eq-sphere-plasma" aria-hidden="true" />
             <img
-              src="/images/chapter-sphere.png"
+              src="/images/chapter-sphere.webp"
               alt="IEEE IES and PES ENET'Com SBJC glowing sphere"
               className="eq-2d-sphere-img"
             />

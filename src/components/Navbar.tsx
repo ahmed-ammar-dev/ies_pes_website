@@ -15,6 +15,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [isLightBg, setIsLightBg] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,6 +25,14 @@ export function Navbar() {
       const max = doc.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       progressRef.current.style.transform = `scaleX(${ratio})`;
+
+      const eventsEl = document.getElementById('events');
+      if (eventsEl) {
+        const rect = eventsEl.getBoundingClientRect();
+        // Events section is light in its first ~55% before the dark portal transition
+        const inLightZone = rect.top <= 48 && rect.top + rect.height * 0.55 >= 48;
+        setIsLightBg(inLightZone);
+      }
     };
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
@@ -39,6 +48,11 @@ export function Navbar() {
     scrollToTarget(href);
   };
 
+  const handleJoin = () => {
+    handleNav('#footer-contact');
+    window.dispatchEvent(new CustomEvent('sbjc:join-intent'));
+  };
+
   return (
     <header className="sbjc-nav-wrap">
       <div className="sbjc-scroll-track" aria-hidden="true">
@@ -47,20 +61,17 @@ export function Navbar() {
       <div className="sbjc-nav-inner">
         <a
           href="#hero"
-          className="sbjc-brand liquid-glass"
+          className="sbjc-brand"
           onClick={(e) => {
             e.preventDefault();
             handleNav('#hero');
           }}
         >
-          <span className="sbjc-brand-bars" aria-hidden="true">
-            <i className="bar-pes" />
-            <i className="bar-ieee" />
-            <i className="bar-ies" />
-          </span>
-          <span className="sbjc-brand-text">
-            ENET&apos;Com <strong>SBJC</strong>
-          </span>
+          <img
+            src={isLightBg ? '/images/sbjc-logo-color.webp' : '/images/sbjc-logo.webp'}
+            alt="IEEE IES & PES ENET'Com Student Branch Joint Chapter"
+            style={{ height: '34px', width: 'auto', display: 'block' }}
+          />
         </a>
 
         <nav className="sbjc-pill-nav liquid-glass" aria-label="Main navigation">
@@ -81,7 +92,7 @@ export function Navbar() {
             <button
               type="button"
               className="sbjc-cta-btn"
-              onClick={() => handleNav('#footer')}
+              onClick={handleJoin}
             >
               Join chapter
             </button>
@@ -114,7 +125,7 @@ export function Navbar() {
           <button
             type="button"
             className="sbjc-cta-btn sbjc-mobile-cta"
-            onClick={() => handleNav('#footer')}
+            onClick={handleJoin}
           >
             Join chapter
           </button>

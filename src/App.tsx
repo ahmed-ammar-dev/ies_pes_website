@@ -7,6 +7,7 @@ import { FooterShipcraft } from './components/FooterShipcraft';
 import { Hero3D } from './components/Hero3D';
 import { Navbar } from './components/Navbar';
 import { PhotoArchiveSphere } from './components/PhotoArchiveSphere';
+import { Preloader } from './components/Preloader';
 import { TeamFallingCards } from './components/TeamFallingCards';
 import { startScrollEngine } from './lib/scroll';
 
@@ -36,6 +37,7 @@ export default function App() {
 
   return (
     <>
+      <Preloader />
       <EnergyIndustryBackdrop reducedMotion={reducedMotion} />
       <AmbientParticles reducedMotion={reducedMotion} />
       <Navbar />

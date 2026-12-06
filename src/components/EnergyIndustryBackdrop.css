@@ -31,7 +31,7 @@
   position: absolute;
   inset: -420px 0;
   z-index: 1;
-  background-image: url('/images/iso-pattern.jpg');
+  background-image: url('/images/iso-pattern.webp');
   background-size: 520px auto;
   background-repeat: repeat;
   transform: translate3d(0, var(--pattern-shift), 0);

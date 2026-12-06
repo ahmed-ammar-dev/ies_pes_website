@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Calendar, MapPin, Play, Users, X } from 'lucide-react';
+import { Calendar, MapPin, Users, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MANDATE_EVENTS, type MandateEvent } from '../data/chapterData';
 import { clamp, lerp } from '../lib/scroll';
@@ -11,7 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 const PORTAL_VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_112712_da9d53df-6d27-4b12-bdf6-aa9dc2622bdf.mp4';
 
-const CAROUSEL_EVENTS: MandateEvent[] = [...MANDATE_EVENTS, ...MANDATE_EVENTS];
+const REVERSED_EVENTS: MandateEvent[] = [...MANDATE_EVENTS].reverse();
+const CAROUSEL_EVENTS: MandateEvent[] = REVERSED_EVENTS;
 
 function roundedQuadPath(w: number, hL: number, hR: number, r: number): string {
   const boxH = Math.max(hL, hR);
@@ -53,15 +54,17 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
   const rightRevealRef = useRef<HTMLDivElement>(null);
 
   const [selectedEvent, setSelectedEvent] = useState<MandateEvent | null>(null);
+  const selectedEventRef = useRef<MandateEvent | null>(null);
+  selectedEventRef.current = selectedEvent;
   const [activePhoto, setActivePhoto] = useState(0);
-  const [cutoutSrc, setCutoutSrc] = useState<string>('/images/electrospark.jpg');
+  const [cutoutSrc, setCutoutSrc] = useState<string>('/images/electrospark.webp');
 
   // Remove white sky & watermark from electrospark.jpg
   useEffect(() => {
     let alive = true;
     let objectUrl = '';
     const img = new Image();
-    img.src = '/images/electrospark.jpg';
+    img.src = '/images/electrospark.webp';
 
     img.onload = () => {
       if (!alive) return;
@@ -124,13 +127,20 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
     let alive = true;
 
     const buildFrameCache = async () => {
+      let blobUrl: string | null = null;
       try {
+        // Fetch once into memory so all 48 seeks happen locally without network stalls
+        const res = await fetch(PORTAL_VIDEO_URL);
+        if (!res.ok) throw new Error('Failed to fetch portal video');
+        const blob = await res.blob();
+        if (!alive) return;
+        blobUrl = URL.createObjectURL(blob);
+
         const probe = document.createElement('video');
-        probe.crossOrigin = 'anonymous';
         probe.muted = true;
         probe.playsInline = true;
         probe.preload = 'auto';
-        probe.src = PORTAL_VIDEO_URL;
+        probe.src = blobUrl;
 
         await new Promise<void>((resolve, reject) => {
           probe.addEventListener('loadeddata', () => resolve(), { once: true });
@@ -150,15 +160,20 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
           });
           const bmp = await createImageBitmap(probe);
           frames.push(bmp);
-        }
 
-        if (alive && frames.length > 16) {
-          cacheReady = true;
-          canvas.width = frames[0].width;
-          canvas.height = frames[0].height;
+          if (i === 0 && alive) {
+            canvas.width = bmp.width;
+            canvas.height = bmp.height;
+            if (ctx2d) {
+              ctx2d.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+            }
+            cacheReady = true;
+          }
         }
       } catch {
         // Fallback to video seeking
+      } finally {
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
       }
     };
 
@@ -195,13 +210,12 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
     let dragDist = 0;
 
     const onPointerDown = (e: PointerEvent) => {
-      if (selectedEvent) return;
+      if (selectedEventRef.current) return;
       dragging = true;
       dragDist = 0;
       vel = 0;
       lastX = e.clientX;
       lastTime = performance.now();
-      belt.setPointerCapture(e.pointerId);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -254,7 +268,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
       if (eventsOut > 0.01) {
         const vw = window.innerWidth;
         const u = vw <= 820 ? vw / 640 : vw / 1440;
-        const autoSpeed = reducedMotion || selectedEvent ? 0 : -150 * u;
+        const autoSpeed = reducedMotion || selectedEventRef.current ? 0 : -150 * u;
 
         if (!dragging) {
           off += (autoSpeed + vel) * dt;
@@ -375,7 +389,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
       belt.removeEventListener('pointerup', onPointerUp);
       belt.removeEventListener('pointercancel', onPointerUp);
     };
-  }, [reducedMotion, selectedEvent]);
+  }, [reducedMotion]);
 
   const openEvent = (ev: MandateEvent, cardEl: HTMLButtonElement | null) => {
     if (cardEl?.dataset.dragMoved === '1') return;
@@ -418,15 +432,9 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
                 <img src={ev.coverImage} alt={ev.title} className="reel-card-media" />
                 <div className="reel-card-scrim" />
                 <div className="reel-card-top">
-                  <span className={`society-tag tag-${ev.society.toLowerCase()}`}>
-                    {ev.society}
-                  </span>
                   <span className="reel-card-date">{ev.date}</span>
                 </div>
                 <div className="reel-card-bottom">
-                  <span className="reel-play-btn" aria-hidden="true">
-                    <Play size={12} fill="currentColor" />
-                  </span>
                   <div className="reel-card-text">
                     <h3>{ev.title}</h3>
                   </div>
@@ -439,14 +447,14 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
         {/* Phase 2: Cutout Man & Door on light canvas -> Black degradation -> Portal Video */}
         <img
           ref={doorRef}
-          src="/images/portal-door.png"
+          src="/images/portal-door.webp"
           alt=""
           aria-hidden="true"
           className="eu-portal-door"
         />
         <img
           ref={manRef}
-          src="/images/portal-man.png"
+          src="/images/portal-man.webp"
           alt=""
           aria-hidden="true"
           className="eu-portal-man"
@@ -521,7 +529,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
             <div className="event-modal-grid">
               <div className="event-modal-info">
                 <span className={`society-tag tag-${selectedEvent.society.toLowerCase()}`}>
-                  IEEE {selectedEvent.society}
+                  {selectedEvent.attendees}
                 </span>
                 <h3>{selectedEvent.title}</h3>
                 <div className="event-meta-row">
@@ -550,18 +558,20 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
                     alt={`${selectedEvent.title} photo ${activePhoto + 1}`}
                   />
                 </div>
-                <div className="event-gallery-thumbs">
-                  {selectedEvent.gallery.map((img, idx) => (
-                    <button
-                      key={img + idx}
-                      type="button"
-                      className={`gallery-thumb ${idx === activePhoto ? 'is-active' : ''}`}
-                      onClick={() => setActivePhoto(idx)}
-                    >
-                      <img src={img} alt={`Thumbnail ${idx + 1}`} />
-                    </button>
-                  ))}
-                </div>
+                {selectedEvent.gallery.length > 1 && (
+                  <div className="event-gallery-thumbs">
+                    {selectedEvent.gallery.map((img, idx) => (
+                      <button
+                        key={img + idx}
+                        type="button"
+                        className={`gallery-thumb ${idx === activePhoto ? 'is-active' : ''}`}
+                        onClick={() => setActivePhoto(idx)}
+                      >
+                        <img src={img} alt={`Thumbnail ${idx + 1}`} />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

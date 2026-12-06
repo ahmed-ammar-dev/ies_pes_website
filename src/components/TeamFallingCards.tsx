@@ -124,7 +124,7 @@ export function TeamFallingCards({ reducedMotion }: TeamFallingCardsProps) {
                   <span>Back to chapter team</span>
                 </button>
                 <span className="team-kicker" style={{ color: activeOfficer.accent }}>
-                  IEEE {activeOfficer.society} · {activeOfficer.role}
+                  IEEE IES PES SBJC · {activeOfficer.role}
                 </span>
                 <h2 className="team-heading">{activeOfficer.name}</h2>
                 <p className="team-copy">{activeOfficer.bio}</p>
@@ -177,7 +177,6 @@ export function TeamFallingCards({ reducedMotion }: TeamFallingCardsProps) {
                       />
                       <div className="orb-card-sheen" aria-hidden="true" />
                       <div className="orb-card-meta">
-                        <span className="orb-card-society">{member.society}</span>
                         {isCenter && (
                           <div className="orb-card-caption">
                             <strong>{member.name}</strong>

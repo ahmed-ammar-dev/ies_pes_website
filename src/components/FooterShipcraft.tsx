@@ -1,5 +1,5 @@
-import { ArrowRight, Globe, Instagram, Linkedin, Facebook, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowRight, Compass, Globe, Instagram, Linkedin, Facebook, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { scrollToTarget } from '../lib/scroll';
 import { Magnet } from './reactbits/Magnet';
 import { SplitText } from './reactbits/SplitText';
@@ -9,6 +9,21 @@ import './FooterShipcraft.css';
 export function FooterShipcraft() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [joinHint, setJoinHint] = useState(false);
+
+  useEffect(() => {
+    let timer: number | undefined;
+    const onJoinIntent = () => {
+      setJoinHint(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setJoinHint(false), 8000);
+    };
+    window.addEventListener('sbjc:join-intent', onJoinIntent);
+    return () => {
+      window.removeEventListener('sbjc:join-intent', onJoinIntent);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,8 +37,8 @@ export function FooterShipcraft() {
       <div className="ship-cta-band">
         <div className="ship-cta-left">
           <div className="ship-pill">
-            <Sparkles size={13} color="#F0A24C" />
-            <span>Build With IEEE ENET&apos;Com</span>
+            <Compass size={14} strokeWidth={1.75} aria-hidden="true" />
+            <span>Built in IEEE IES PES ENET&apos;Com SBJC</span>
           </div>
           <SplitText
             as="h2"
@@ -37,11 +52,12 @@ export function FooterShipcraft() {
           </p>
           <Magnet strength={0.3}>
             <a
-              href="#hero"
+              href="#footer-contact"
               className="ship-gloss-btn"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToTarget('#chapter-intro');
+                scrollToTarget('#footer-contact');
+                window.dispatchEvent(new CustomEvent('sbjc:join-intent'));
               }}
             >
               Become a Member
@@ -135,7 +151,15 @@ export function FooterShipcraft() {
           <a href="https://www.ieee-pes.org/" target="_blank" rel="noreferrer">IEEE PES Global</a>
         </div>
 
-        <div className="ship-news-col">
+        <div
+          id="footer-contact"
+          className={`ship-news-col ${joinHint ? 'is-highlighted' : ''}`}
+        >
+          {joinHint && (
+            <div className="ship-join-callout" role="status">
+              Want to become a member? Contact us via email or phone below.
+            </div>
+          )}
           <h4>Stay Updated</h4>
           <form className="ship-news-form" onSubmit={handleSubmit}>
             <input
@@ -154,6 +178,13 @@ export function FooterShipcraft() {
               ? 'Subscribed! Watch your inbox for upcoming events.'
               : 'Get notified for workshops & hackathons.'}
           </span>
+
+          <div className="ship-contact-meta">
+            <a href="tel:+21625339800" className="ship-contact-row">
+              <Phone size={13} />
+              <span>25339800</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -162,7 +193,7 @@ export function FooterShipcraft() {
         <div className="hand-glow hand-glow-right" aria-hidden="true" />
 
         <img
-          src="/images/hand-left.png"
+          src="/images/hand-left.webp"
           alt=""
           className="ship-hand hand-left"
           aria-hidden="true"
@@ -177,7 +208,7 @@ export function FooterShipcraft() {
         </div>
 
         <img
-          src="/images/hand-right.png"
+          src="/images/hand-right.webp"
           alt=""
           className="ship-hand hand-right"
           aria-hidden="true"

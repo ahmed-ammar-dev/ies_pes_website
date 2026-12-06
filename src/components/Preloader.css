@@ -1,0 +1,62 @@
+.sbjc-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #070a0d;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.sbjc-preloader.is-fading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sbjc-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+
+.sbjc-preloader-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sbjc-preloader-logo {
+  display: block;
+  width: min(320px, 72vw);
+  height: auto;
+  object-fit: contain;
+}
+
+.sbjc-preloader-bar {
+  width: min(220px, 56vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.sbjc-preloader-fill {
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: 999px;
+  background: #f0a24c;
+  animation: sbjc-load-slide 1s ease-in-out infinite;
+}
+
+@keyframes sbjc-load-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}

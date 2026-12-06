@@ -23,14 +23,14 @@ export function UpcomingPortal({ reducedMotion }: UpcomingPortalProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rightRevealRef = useRef<HTMLDivElement>(null);
-  const [cutoutSrc, setCutoutSrc] = useState<string>('/images/electrospark.jpg');
+  const [cutoutSrc, setCutoutSrc] = useState<string>('/images/electrospark.webp');
 
   // Remove the white sky background & top header bar from electrospark.jpg
   useEffect(() => {
     let alive = true;
     let objectUrl = '';
     const img = new Image();
-    img.src = '/images/electrospark.jpg';
+    img.src = '/images/electrospark.webp';
 
     img.onload = () => {
       if (!alive) return;
