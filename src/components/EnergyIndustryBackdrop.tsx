@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { sectionBox, setStyle, watchSections } from '../lib/perf';
 import './EnergyIndustryBackdrop.css';
 
 interface EnergyIndustryBackdropProps {
@@ -15,37 +16,35 @@ export function EnergyIndustryBackdrop({
   useEffect(() => {
     let rafId = 0;
 
+    const unwatchSections = watchSections();
+
     const update = () => {
       const sy = window.scrollY;
       const vh = window.innerHeight;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-      const scrollRatio = sy / maxScroll;
 
-      // Hide during the entire first scene (#hero)
-      const heroEl = document.getElementById('hero');
-      if (heroEl) {
-        const heroRect = heroEl.getBoundingClientRect();
-        setPastHero(heroRect.bottom <= vh * 0.25);
+      const hero = sectionBox('hero');
+      if (hero) {
+        setPastHero(hero.bottom - sy <= vh * 0.25);
       } else {
-        setPastHero(scrollRatio > 0.2);
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        setPastHero(sy / maxScroll > 0.2);
       }
 
-      // Detect light #events phase vs dark phases
-      const mid = vh * 0.48;
-      const eventsEl = document.getElementById('events');
-      const upcomingEl = document.getElementById('upcoming');
+      const mid = sy + vh * 0.48;
+      const events = sectionBox('events');
+      const upcoming = sectionBox('upcoming');
       let light = false;
-      if (eventsEl) {
-        const evRect = eventsEl.getBoundingClientRect();
-        const upTop = upcomingEl ? upcomingEl.getBoundingClientRect().top : Infinity;
-        if (evRect.top <= mid && evRect.bottom >= mid && upTop > mid) {
+      if (events) {
+        const upTop = upcoming ? upcoming.top : Infinity;
+        if (events.top <= mid && events.bottom >= mid && upTop > mid) {
           light = true;
         }
       }
       setIsLightSection(light);
 
       if (layerRef.current && !reducedMotion) {
-        layerRef.current.style.setProperty(
+        setStyle(
+          layerRef.current,
           '--pattern-shift',
           `${(-(sy * 0.08) % 420).toFixed(1)}px`
         );
@@ -65,6 +64,7 @@ export function EnergyIndustryBackdrop({
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      unwatchSections();
     };
   }, [reducedMotion]);
 

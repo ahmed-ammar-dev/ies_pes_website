@@ -1,6 +1,8 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ARCHIVE_PHOTOS, type ArchivePhoto } from '../data/chapterData';
+import { setStyle, visibleLoop } from '../lib/perf';
+import { sized, srcSet } from '../lib/img';
 import { clamp } from '../lib/scroll';
 import './PhotoArchiveSphere.css';
 
@@ -130,7 +132,6 @@ export function PhotoArchiveSphere({ reducedMotion }: PhotoArchiveSphereProps) {
     stage.addEventListener('pointerup', onPointerUp);
     stage.addEventListener('pointercancel', onPointerUp);
 
-    let rafId = 0;
     const tick = () => {
       if (!dragging && !focusedPhoto) {
         if (!reducedMotion && Math.abs(velX) < 0.02 && Math.abs(velY) < 0.02) {
@@ -147,8 +148,8 @@ export function PhotoArchiveSphere({ reducedMotion }: PhotoArchiveSphereProps) {
       const sx = tilt + dragY;
       const sy = dragX;
 
-      world.style.transform = `translateZ(0px) rotateY(${sy}deg) rotateX(${sx}deg)`;
-      headline.style.transform = `rotateX(${-sx}deg) rotateY(${-sy}deg) translateZ(${R * 0.62}px)`;
+      setStyle(world, 'transform', `translateZ(0px) rotateY(${sy}deg) rotateX(${sx}deg)`);
+      setStyle(headline, 'transform', `rotateX(${-sx}deg) rotateY(${-sy}deg) translateZ(${R * 0.62}px)`);
 
       // Per-card depth wash
       const ry = (sy * Math.PI) / 180;
@@ -167,17 +168,15 @@ export function PhotoArchiveSphere({ reducedMotion }: PhotoArchiveSphereProps) {
         const zf = -v.x * sny + z1 * cy;
         const base = 0.14 + 0.86 * Math.pow((zf + 1) / 2, 0.85);
         const dim = clamp(1 - base, 0, 0.82);
-        el.style.setProperty('--d', dim.toFixed(3));
+        setStyle(el, '--d', dim.toFixed(3));
         void y1;
       });
-
-      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const stopLoop = visibleLoop(stage, tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener('resize', layout);
       stage.removeEventListener('pointerdown', onPointerDown);
       stage.removeEventListener('pointermove', onPointerMove);
@@ -208,7 +207,7 @@ export function PhotoArchiveSphere({ reducedMotion }: PhotoArchiveSphereProps) {
                 aria-label={`Open ${photo.title}`}
               >
                 <figure>
-                  <img src={photo.image} alt={photo.title} loading="lazy" />
+                  <img src={sized(photo.image, 480)} srcSet={srcSet(photo.image)} sizes="220px" alt={photo.title} loading="lazy" decoding="async" />
                 </figure>
               </button>
             ))}
@@ -236,7 +235,7 @@ export function PhotoArchiveSphere({ reducedMotion }: PhotoArchiveSphereProps) {
             >
               <X size={20} />
             </button>
-            <img src={focusedPhoto.image} alt={focusedPhoto.title} />
+            <img src={focusedPhoto.image} srcSet={srcSet(focusedPhoto.image)} sizes="90vw" alt={focusedPhoto.title} />
             <div className="lightbox-caption">
               <span>{focusedPhoto.category}</span>
               <strong>{focusedPhoto.title}</strong>

@@ -35,6 +35,7 @@
   background-size: 520px auto;
   background-repeat: repeat;
   transform: translate3d(0, var(--pattern-shift), 0);
+  will-change: transform;
   filter: invert(1);
   mix-blend-mode: screen;
   opacity: 0.09;

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { sectionBox, watchSections } from '../lib/perf';
 
 interface AmbientParticlesProps {
   reducedMotion: boolean;
@@ -73,13 +74,14 @@ export function AmbientParticles({ reducedMotion }: AmbientParticlesProps) {
     let scrollVelocity = 0;
     let rafId = 0;
 
+    const unwatchSections = watchSections();
+
     const getActivePalette = (): ThemePalette => {
-      const mid = window.innerHeight * 0.48;
+      const mid = window.scrollY + window.innerHeight * 0.48;
       for (const id of SECTION_ORDER) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= mid) {
+        const box = sectionBox(id);
+        if (!box) continue;
+        if (box.top <= mid) {
           return SECTION_PALETTES[id];
         }
       }
@@ -134,6 +136,7 @@ export function AmbientParticles({ reducedMotion }: AmbientParticlesProps) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      unwatchSections();
     };
   }, [reducedMotion]);
 

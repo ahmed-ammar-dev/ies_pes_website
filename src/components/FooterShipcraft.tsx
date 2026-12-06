@@ -192,7 +192,7 @@ export function FooterShipcraft() {
         <div className="hand-glow hand-glow-left" aria-hidden="true" />
         <div className="hand-glow hand-glow-right" aria-hidden="true" />
 
-        <img
+        <img loading="lazy" decoding="async"
           src="/images/hand-left.webp"
           alt=""
           className="ship-hand hand-left"
@@ -209,7 +209,7 @@ export function FooterShipcraft() {
           Made by Ahmed Ammar
         </div>
 
-        <img
+        <img loading="lazy" decoding="async"
           src="/images/hand-right.webp"
           alt=""
           className="ship-hand hand-right"

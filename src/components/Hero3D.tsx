@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
 import { CHAPTER_INFO } from '../data/chapterData';
+import { loadFrameSequence, setStyle, visibleLoop } from '../lib/perf';
 import { clamp, lerp } from '../lib/scroll';
 import { SplitText } from './reactbits/SplitText';
 import './Hero3D.css';
@@ -47,60 +48,29 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
           window.dispatchEvent(new CustomEvent('sbjc:hero-ready'));
         }
       };
-
-      let blobUrl: string | null = null;
       try {
-        // Fetch once into memory so all 48 seeks happen locally without network stalls
-        const res = await fetch(EQUILIBRIUM_VIDEO_URL);
-        if (!res.ok) throw new Error('Failed to fetch hero video');
-        const blob = await res.blob();
-        if (!alive) return;
-        blobUrl = URL.createObjectURL(blob);
-
-        const probe = document.createElement('video');
-        probe.muted = true;
-        probe.playsInline = true;
-        probe.preload = 'auto';
-        probe.src = blobUrl;
-
-        await new Promise<void>((resolve, reject) => {
-          probe.addEventListener('loadeddata', () => resolve(), { once: true });
-          probe.addEventListener('error', () => reject(), { once: true });
-        });
-
-        if (!alive || !probe.duration) return;
-        const dur = probe.duration;
-        const total = 48;
-        const startT = dur * 0.14;
-        const endT = dur * 0.72;
-
-        for (let i = 0; i < total; i++) {
-          if (!alive) break;
-          const t = startT + (i / (total - 1)) * (endT - startT);
-          probe.currentTime = t;
-          await new Promise<void>((res) => {
-            probe.addEventListener('seeked', () => res(), { once: true });
-          });
-          const bmp = await createImageBitmap(probe);
-          frames.push(bmp);
-
-          // Draw first frame immediately and unblock preloader
-          if (i === 0 && alive) {
-            canvas.width = bmp.width;
-            canvas.height = bmp.height;
-            if (ctx2d) {
-              ctx2d.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        await loadFrameSequence(
+          '/frames/hero',
+          48,
+          (bmp, i) => {
+            frames.push(bmp);
+            if (i === 0) {
+              canvas.width = bmp.width;
+              canvas.height = bmp.height;
+              ctx2d?.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+              canvas.style.opacity = '1';
+              cacheReady = true;
+              markReady();
             }
-            canvas.style.opacity = '1';
-            cacheReady = true;
-            markReady();
-          }
-        }
+          },
+          () => alive
+        );
       } catch {
-        // Fallback to lerped video scrubbing
+        // keep the frames that loaded
       } finally {
-        if (blobUrl) URL.revokeObjectURL(blobUrl);
         markReady();
+        (window as Window & { __sbjcHeroFramesDone?: boolean }).__sbjcHeroFramesDone = true;
+        window.dispatchEvent(new CustomEvent('sbjc:hero-frames-done'));
       }
     };
 
@@ -134,7 +104,6 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
 
     let smoothedP = 0;
     let lastFrameIdx = -1;
-    let rafId = 0;
 
     const pCanvas = particlesCanvasRef.current;
     const pCtx = pCanvas ? pCanvas.getContext('2d') : null;
@@ -196,17 +165,22 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
 
       if (eqStageRef.current) {
         const zoom = lerp(1, 1.14, pEq) + pShine * 0.32;
-        eqStageRef.current.style.transform = `scale(${zoom})`;
+        setStyle(eqStageRef.current, 'transform', `scale(${zoom})`);
       }
 
       if (cacheReady && ctx2d && frames.length > 0) {
-        canvas.style.opacity = '1';
+        setStyle(canvas, 'opacity', '1');
         const idx = Math.min(
           frames.length - 1,
-          Math.max(0, Math.round(pEq * (frames.length - 1)))
+          Math.max(0, Math.round(pEq * 47))
         );
         if (idx !== lastFrameIdx) {
-          ctx2d.drawImage(frames[idx], 0, 0, canvas.width, canvas.height);
+          const bmp = frames[idx];
+          if (canvas.width !== bmp.width || canvas.height !== bmp.height) {
+            canvas.width = bmp.width;
+            canvas.height = bmp.height;
+          }
+          ctx2d.drawImage(bmp, 0, 0, canvas.width, canvas.height);
           lastFrameIdx = idx;
         }
       } else if (video.duration) {
@@ -220,26 +194,26 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
 
       if (eqOverlayRef.current) {
         const eqOut = 1 - clamp((smoothedP - 0.22) / 0.12, 0, 1);
-        eqOverlayRef.current.style.opacity = String(eqOut);
-        eqOverlayRef.current.style.transform = `translate3d(0, ${-pEq * 24}px, 0)`;
+        setStyle(eqOverlayRef.current, 'opacity', String(eqOut));
+        setStyle(eqOverlayRef.current, 'transform', `translate3d(0, ${-pEq * 24}px, 0)`);
       }
 
       if (portalRippleRef.current) {
-        portalRippleRef.current.style.opacity = String(clamp(pShine * 1.15, 0, 1));
+        setStyle(portalRippleRef.current, 'opacity', String(clamp(pShine * 1.15, 0, 1)));
         const scale = 0.2 + pShine * 3.6;
-        portalRippleRef.current.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        setStyle(portalRippleRef.current, 'transform', `translate(-50%, -50%) scale(${scale})`);
       }
 
       // Team-section dark background sits behind the white arch once white stage is active
       if (teamCloseBgRef.current) {
-        teamCloseBgRef.current.style.opacity = String(pArch > 0.01 ? 1 : 0);
+        setStyle(teamCloseBgRef.current, 'opacity', String(pArch > 0.01 ? 1 : 0));
       }
 
       // White/paper stage appears on shine, then closes from all 4 extremities into a center arch
       if (whiteStageRef.current) {
         const whiteOn = clamp((smoothedP - 0.38) / 0.08, 0, 1);
-        whiteStageRef.current.style.opacity = String(whiteOn);
-        whiteStageRef.current.style.pointerEvents = whiteOn > 0.5 ? 'auto' : 'none';
+        setStyle(whiteStageRef.current, 'opacity', String(whiteOn));
+        setStyle(whiteStageRef.current, 'pointerEvents', whiteOn > 0.5 ? 'auto' : 'none');
 
         const isMobile = window.innerWidth <= 820;
         const insetTop = lerp(0, isMobile ? 20 : 14, archEase);
@@ -248,10 +222,13 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
         const archR = lerp(0, 260, archEase);
         const botR = 0;
 
-        whiteStageRef.current.style.clipPath =
+        setStyle(
+          whiteStageRef.current,
+          'clipPath',
           archEase > 0.005
             ? `inset(${insetTop}% ${insetSide}% ${insetBottom}% ${insetSide}% round ${archR}px ${archR}px ${botR}px ${botR}px)`
-            : 'none';
+            : 'none'
+        );
       }
 
       if (chapterItemsRef.current) {
@@ -261,28 +238,26 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
           const itemStart = i * 0.18;
           const itemP = clamp((pChapter - itemStart) / 0.55, 0, 1);
           const ease = 1 - Math.pow(1 - itemP, 3);
-          el.style.opacity = String(ease);
-          el.style.transform = `scale(${lerp(0.96, 1, ease)})`;
-          el.style.filter = `blur(${lerp(5, 0, ease)}px)`;
+          setStyle(el, 'opacity', String(ease));
+          setStyle(el, 'transform', `scale(${lerp(0.96, 1, ease)})`);
+          const blur = lerp(5, 0, ease);
+          setStyle(el, 'filter', blur < 0.05 ? 'none' : `blur(${blur.toFixed(2)}px)`);
         }
-        // Keep center arch copy compact as the arch closes in
-        chapterItemsRef.current.style.transform = `scale(${lerp(1, 0.86, archEase)})`;
+        setStyle(chapterItemsRef.current, 'transform', `scale(${lerp(1, 0.86, archEase)})`);
       }
 
       // 4 corner stats + SVG connector lines appear around the arch
       if (cornerStatsRef.current) {
-        cornerStatsRef.current.style.opacity = String(statsEase);
-        cornerStatsRef.current.style.transform = `scale(${lerp(0.96, 1, statsEase)})`;
+        setStyle(cornerStatsRef.current, 'opacity', String(statsEase));
+        setStyle(cornerStatsRef.current, 'transform', `scale(${lerp(0.96, 1, statsEase)})`);
       }
-
-      rafId = requestAnimationFrame(renderLoop);
     };
 
-    rafId = requestAnimationFrame(renderLoop);
+    const stopLoop = visibleLoop(track, renderLoop);
 
     return () => {
       alive = false;
-      cancelAnimationFrame(rafId);
+      stopLoop();
       window.removeEventListener('resize', sizeParticles);
       video.removeEventListener('loadedmetadata', onLoadedMeta);
       frames.forEach((b) => b.close());
@@ -305,7 +280,7 @@ export function Hero3D({ reducedMotion }: Hero3DProps) {
             crossOrigin="anonymous"
             muted
             playsInline
-            preload="auto"
+            preload="none"
             src={EQUILIBRIUM_VIDEO_URL}
             aria-hidden="true"
           />

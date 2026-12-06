@@ -27,6 +27,7 @@
   z-index: 2;
   height: 100vh;
   height: 100svh;
+  height: 100lvh;
   display: flex;
   align-items: center;
   padding: clamp(72px, 10vh, 110px) clamp(20px, 5.5vw, 84px);

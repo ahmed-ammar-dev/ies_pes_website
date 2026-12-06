@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Calendar, MapPin, Users, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MANDATE_EVENTS, type MandateEvent } from '../data/chapterData';
+import { idle, loadFrameSequence, setStyle, visibleLoop, whenNear } from '../lib/perf';
+import { sized, srcSet } from '../lib/img';
 import { clamp, lerp } from '../lib/scroll';
 import './EventsAndUpcoming.css';
 
@@ -127,53 +129,23 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
     let alive = true;
 
     const buildFrameCache = async () => {
-      let blobUrl: string | null = null;
       try {
-        // Fetch once into memory so all 48 seeks happen locally without network stalls
-        const res = await fetch(PORTAL_VIDEO_URL);
-        if (!res.ok) throw new Error('Failed to fetch portal video');
-        const blob = await res.blob();
-        if (!alive) return;
-        blobUrl = URL.createObjectURL(blob);
-
-        const probe = document.createElement('video');
-        probe.muted = true;
-        probe.playsInline = true;
-        probe.preload = 'auto';
-        probe.src = blobUrl;
-
-        await new Promise<void>((resolve, reject) => {
-          probe.addEventListener('loadeddata', () => resolve(), { once: true });
-          probe.addEventListener('error', () => reject(), { once: true });
-        });
-
-        if (!alive || !probe.duration) return;
-        const dur = probe.duration;
-        const total = 48;
-
-        for (let i = 0; i < total; i++) {
-          if (!alive) break;
-          const t = (i / (total - 1)) * (dur - 0.05);
-          probe.currentTime = t;
-          await new Promise<void>((res) => {
-            probe.addEventListener('seeked', () => res(), { once: true });
-          });
-          const bmp = await createImageBitmap(probe);
-          frames.push(bmp);
-
-          if (i === 0 && alive) {
-            canvas.width = bmp.width;
-            canvas.height = bmp.height;
-            if (ctx2d) {
-              ctx2d.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+        await loadFrameSequence(
+          '/frames/portal',
+          48,
+          (bmp, i) => {
+            frames.push(bmp);
+            if (i === 0) {
+              canvas.width = bmp.width;
+              canvas.height = bmp.height;
+              ctx2d?.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+              cacheReady = true;
             }
-            cacheReady = true;
-          }
-        }
+          },
+          () => alive
+        );
       } catch {
-        // Fallback to video seeking
-      } finally {
-        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        // keep the frames that loaded
       }
     };
 
@@ -182,7 +154,22 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
     };
     video.addEventListener('loadedmetadata', onLoadedMeta);
     if (video.readyState >= 1 && video.duration) video.currentTime = 0.05;
-    buildFrameCache();
+    let cacheStarted = false;
+    const startCache = () => {
+      if (cacheStarted) return;
+      cacheStarted = true;
+      buildFrameCache();
+    };
+    const onHeroDone = () => {
+      idle(1500).then(startCache);
+    };
+    if ((window as Window & { __sbjcHeroFramesDone?: boolean }).__sbjcHeroFramesDone) onHeroDone();
+    else window.addEventListener('sbjc:hero-frames-done', onHeroDone, { once: true });
+    const cancelNearRaw = whenNear(track, startCache);
+    const cancelNear = () => {
+      cancelNearRaw();
+      window.removeEventListener('sbjc:hero-frames-done', onHeroDone);
+    };
 
     // GSAP ScrollTrigger drives unified progress 0 -> 1 across the 500vh pinned track
     const scrollState = { p: 0 };
@@ -248,7 +235,6 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
     let smoothedP = 0;
     let lastFrameIdx = -1;
     let prev = performance.now();
-    let rafId = 0;
     const mod = (n: number, m: number) => ((n % m) + m) % m;
 
     const tick = (now: number) => {
@@ -261,8 +247,8 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
       // 1) Events phase: fade out completely before the portal motion starts
       const eventsOut = 1 - clamp((p - 0.46) / 0.14, 0, 1);
       if (eventsLayerRef.current) {
-        eventsLayerRef.current.style.opacity = String(eventsOut);
-        eventsLayerRef.current.style.pointerEvents = p < 0.34 ? 'auto' : 'none';
+        setStyle(eventsLayerRef.current, 'opacity', String(eventsOut));
+        setStyle(eventsLayerRef.current, 'pointerEvents', p < 0.34 ? 'auto' : 'none');
       }
 
       if (eventsOut > 0.01) {
@@ -327,35 +313,37 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
       const cutoutFade = 1 - clamp((pDark - 0.35) / 0.45, 0, 1);
 
       if (manRef.current) {
-        manRef.current.style.opacity = String(manEase * cutoutFade);
-        manRef.current.style.transform = `translate3d(-50%, ${lerp(90, 0, manEase)}px, 0)`;
+        setStyle(manRef.current, 'opacity', String(manEase * cutoutFade));
+        setStyle(manRef.current, 'transform', `translate3d(-50%, ${lerp(90, 0, manEase)}px, 0)`);
       }
 
       if (doorRef.current) {
-        doorRef.current.style.opacity = String(doorEase * cutoutFade);
-        doorRef.current.style.transform = `translate3d(-50%, 0, 0) scale(${lerp(0.95, 1, doorEase)})`;
+        setStyle(doorRef.current, 'opacity', String(doorEase * cutoutFade));
+        setStyle(doorRef.current, 'transform', `translate3d(-50%, 0, 0) scale(${lerp(0.95, 1, doorEase)})`);
       }
 
       if (darkBgRef.current) {
-        darkBgRef.current.style.opacity = String(pDark);
+        setStyle(darkBgRef.current, 'opacity', String(pDark));
       }
 
       if (videoWrapRef.current) {
-        videoWrapRef.current.style.opacity = String(pDark);
+        setStyle(videoWrapRef.current, 'opacity', String(pDark));
         const shiftX = lerp(0, -4, pVid);
         const zoom = lerp(1, 1.14, pVid);
-        videoWrapRef.current.style.transform = `translate3d(${shiftX}%, 0, 0) scale(${zoom})`;
+        setStyle(videoWrapRef.current, 'transform', `translate3d(${shiftX}%, 0, 0) scale(${zoom})`);
       }
 
       if (thresholdRef.current) {
-        thresholdRef.current.style.opacity = String(clamp((p - 0.52) / 0.12, 0, 1));
+        const thresholdIn = clamp((p - 0.52) / 0.12, 0, 1);
+        const thresholdOut = 1 - easeReveal;
+        setStyle(thresholdRef.current, 'opacity', String(thresholdIn * thresholdOut));
       }
 
       if (cacheReady && ctx2d && frames.length > 0) {
-        canvas.style.opacity = '1';
+        setStyle(canvas, 'opacity', '1');
         const idx = Math.min(
           frames.length - 1,
-          Math.max(0, Math.round(pVid * (frames.length - 1)))
+          Math.max(0, Math.round(pVid * 47))
         );
         if (idx !== lastFrameIdx) {
           ctx2d.drawImage(frames[idx], 0, 0, canvas.width, canvas.height);
@@ -369,18 +357,23 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
       }
 
       if (rightRevealRef.current) {
-        rightRevealRef.current.style.opacity = String(easeReveal);
-        rightRevealRef.current.style.transform = `translate3d(0, ${lerp(32, 0, easeReveal)}px, 0) scale(${lerp(0.97, 1, easeReveal)})`;
+        setStyle(rightRevealRef.current, 'opacity', String(easeReveal));
+        setStyle(
+          rightRevealRef.current,
+          'transform',
+          `translate3d(0, ${lerp(32, 0, easeReveal)}px, 0) scale(${lerp(0.97, 1, easeReveal)})`
+        );
       }
-
-      rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
+    const stopLoop = visibleLoop(track, (now) => {
+      tick(now);
+    });
 
     return () => {
       alive = false;
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      cancelNear();
       video.removeEventListener('loadedmetadata', onLoadedMeta);
       frames.forEach((b) => b.close());
       gsapCtx.revert();
@@ -429,7 +422,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
                 onClick={() => openEvent(ev, cardRefs.current[i])}
                 aria-label={`${ev.title} (${ev.date})`}
               >
-                <img src={ev.coverImage} alt={ev.title} className="reel-card-media" />
+                <img loading="lazy" decoding="async" src={sized(ev.coverImage, 480)} srcSet={srcSet(ev.coverImage)} sizes="(max-width: 820px) 45vw, 260px" alt={ev.title} className="reel-card-media" />
                 <div className="reel-card-scrim" />
                 <div className="reel-card-top">
                   <span className="reel-card-date">{ev.date}</span>
@@ -445,14 +438,14 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
         </div>
 
         {/* Phase 2: Cutout Man & Door on light canvas -> Black degradation -> Portal Video */}
-        <img
+        <img loading="lazy" decoding="async"
           ref={doorRef}
           src="/images/portal-door.webp"
           alt=""
           aria-hidden="true"
           className="eu-portal-door"
         />
-        <img
+        <img loading="lazy" decoding="async"
           ref={manRef}
           src="/images/portal-man.webp"
           alt=""
@@ -466,7 +459,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
             className="upcoming-video"
             muted
             playsInline
-            preload="auto"
+            preload="none"
             src={PORTAL_VIDEO_URL}
             aria-hidden="true"
           />
@@ -495,7 +488,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
             </p>
           </div>
           <div className="electrospark-frame">
-            <img
+            <img loading="lazy" decoding="async"
               src={cutoutSrc}
               alt="Electrospark 2.0 Coming Soon"
               className="electrospark-img"
@@ -553,8 +546,10 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
 
               <div className="event-modal-gallery">
                 <div className="event-gallery-main">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={selectedEvent.gallery[activePhoto] ?? selectedEvent.coverImage}
+                    srcSet={srcSet(selectedEvent.gallery[activePhoto] ?? selectedEvent.coverImage)}
+                    sizes="(max-width: 780px) 92vw, 55vw"
                     alt={`${selectedEvent.title} photo ${activePhoto + 1}`}
                   />
                 </div>
@@ -567,7 +562,7 @@ export function EventsAndUpcoming({ reducedMotion }: EventsAndUpcomingProps) {
                         className={`gallery-thumb ${idx === activePhoto ? 'is-active' : ''}`}
                         onClick={() => setActivePhoto(idx)}
                       >
-                        <img src={img} alt={`Thumbnail ${idx + 1}`} />
+                        <img loading="lazy" decoding="async" src={sized(img, 480)} alt={`Thumbnail ${idx + 1}`} />
                       </button>
                     ))}
                   </div>

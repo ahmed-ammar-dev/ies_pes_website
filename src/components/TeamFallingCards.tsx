@@ -170,7 +170,7 @@ export function TeamFallingCards({ reducedMotion }: TeamFallingCardsProps) {
                   <div className="orb-card-float">
                     <span className="orb-card-backplate" aria-hidden="true" />
                     <div className="orb-card-face">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={member.image}
                         alt={member.name}
                         className="orb-card-img"

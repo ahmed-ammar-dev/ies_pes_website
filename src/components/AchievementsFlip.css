@@ -10,6 +10,7 @@
   z-index: 2;
   min-height: 100vh;
   height: 100svh;
+  height: 100lvh;
   display: flex;
   align-items: center;
   padding: 72px clamp(20px, 5vw, 72px) 48px;
@@ -217,6 +218,19 @@
   background-repeat: no-repeat;
   filter: brightness(0.58) contrast(1.08) saturate(0.84);
   transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+.ach-back-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 13, 19, 0.36) 0%,
+    rgba(8, 13, 19, 0.62) 42%,
+    rgba(6, 10, 15, 0.96) 100%
+  );
 }
 
 .ach-back:hover .ach-back-bg {

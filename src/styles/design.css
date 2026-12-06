@@ -1,0 +1,224 @@
+/* =========================================================
+   Version A: Polish
+   Same look and story; consistent type, buttons, contrast.
+   Version B builds on A (html[data-design="b"] also gets A).
+   ========================================================= */
+
+:is(html[data-design='a'], html[data-design='b']) {
+  --radius-btn: 999px;
+}
+
+:is(html[data-design='a'], html[data-design='b'])
+  :is(.eq-title, .events-title, .team-heading, .ach-title, .upcoming-threshold-title, .ship-headline) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+:is(html[data-design='a'], html[data-design='b'])
+  :is(.eq-caption, .events-desc, .team-copy, .ach-sub, .upcoming-threshold-sub, .ship-sub, .chapter-intro-body, .ach-card-desc) {
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+:is(html[data-design='a'], html[data-design='b']) .team-copy {
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
+  max-width: 52ch;
+}
+
+/* Hero copy: readable over the hand and sphere */
+:is(html[data-design='a'], html[data-design='b']) .hero3d-eq-overlay::before {
+  content: '';
+  position: absolute;
+  left: -12vw;
+  bottom: -14vh;
+  width: min(820px, 92vw);
+  height: min(520px, 62vh);
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 30% 62%,
+    rgba(4, 7, 10, 0.78) 0%,
+    rgba(4, 7, 10, 0.5) 38%,
+    transparent 70%
+  );
+}
+
+:is(html[data-design='a'], html[data-design='b']) .eq-caption {
+  color: rgba(246, 247, 249, 0.84);
+}
+
+/* One button language: pill, same height, clear hover and press */
+:is(html[data-design='a'], html[data-design='b']) :is(.sbjc-cta-btn, .team-action-btn, .ship-gloss-btn) {
+  border-radius: var(--radius-btn);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color 180ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+:is(html[data-design='a'], html[data-design='b']) .team-action-btn {
+  padding: 10px 22px;
+}
+
+:is(html[data-design='a'], html[data-design='b']) :is(.sbjc-cta-btn, .team-action-btn, .ship-gloss-btn):active {
+  transform: scale(0.97);
+}
+
+/* Navbar: stays readable on light and dark sections */
+:is(html[data-design='a'], html[data-design='b']) :is(.sbjc-pill-nav, .sbjc-burger) {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 8px 28px rgba(6, 10, 14, 0.22);
+}
+
+:is(html[data-design='a'], html[data-design='b']) .sbjc-pill-link:hover {
+  color: var(--ink);
+  background: rgba(17, 24, 32, 0.06);
+}
+
+:is(html[data-design='a'], html[data-design='b']) .sbjc-brand img {
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
+}
+
+/* Event cards: steadier titles over photos */
+:is(html[data-design='a'], html[data-design='b']) .reel-card-text {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+:is(html[data-design='a'], html[data-design='b']) .reel-event-card {
+  box-shadow: 0 18px 40px rgba(8, 20, 12, 0.22);
+}
+
+/* Achievements: clearer hierarchy on the card backs */
+:is(html[data-design='a'], html[data-design='b']) .ach-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Footer links */
+:is(html[data-design='a'], html[data-design='b']) .ship-link-col a {
+  transition: color 160ms var(--ease-out);
+}
+
+:is(html[data-design='a'], html[data-design='b']) .ship-link-col a:hover {
+  color: var(--ies-amber);
+}
+
+/* =========================================================
+   Version B: Bolder refresh (on top of A)
+   Larger cinematic headings, brand-colour accents, glow.
+   ========================================================= */
+
+html[data-design='b'] .eq-title {
+  font-size: clamp(38px, 5.4vw, 76px);
+  letter-spacing: -0.04em;
+}
+
+html[data-design='b'] :is(.events-title, .ach-title, .ship-headline) {
+  font-size: clamp(36px, 5vw, 68px);
+  letter-spacing: -0.04em;
+}
+
+html[data-design='b'] .team-heading {
+  font-size: clamp(36px, 4.2vw, 60px);
+  letter-spacing: -0.04em;
+}
+
+html[data-design='b'] .upcoming-threshold {
+  max-width: min(540px, 90vw);
+}
+
+html[data-design='b'] .upcoming-threshold-title {
+  font-size: clamp(34px, 3.8vw, 54px);
+}
+
+html[data-design='b'] .upcoming-threshold-title span {
+  background: linear-gradient(92deg, #f5b26a 0%, var(--ies-amber) 55%, #c85a17 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-design='b'] :is(.events-badge, .eq-glass-badge, .ship-pill) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-design='b'] :is(.events-badge, .eq-glass-badge)::before {
+  content: '';
+  width: 20px;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+html[data-design='b'] .eq-glass-badge {
+  color: var(--ies-amber);
+}
+
+html[data-design='b'] .sbjc-cta-btn {
+  background: linear-gradient(135deg, #00753a 0%, var(--pes-green) 100%);
+  box-shadow: 0 6px 22px rgba(0, 117, 58, 0.38);
+}
+
+html[data-design='b'] .sbjc-cta-btn:hover {
+  box-shadow: 0 8px 30px rgba(0, 150, 74, 0.5);
+}
+
+html[data-design='b'] .team-action-btn {
+  background: linear-gradient(135deg, #f0e2bf 0%, #d9b978 100%);
+  box-shadow: 0 6px 24px rgba(217, 185, 120, 0.28);
+}
+
+html[data-design='b'] .team-action-btn:hover {
+  box-shadow: 0 8px 32px rgba(217, 185, 120, 0.42);
+}
+
+html[data-design='b'] .reel-event-card {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  outline-offset: -1px;
+  box-shadow:
+    0 24px 50px rgba(8, 20, 12, 0.3),
+    0 0 0 1px rgba(8, 72, 45, 0.12);
+}
+
+html[data-design='b'] .ach-back {
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    0 0 0 1px color-mix(in srgb, var(--ach-accent, var(--ies-amber)) 45%, transparent),
+    0 0 34px color-mix(in srgb, var(--ach-accent, var(--ies-amber)) 22%, transparent);
+}
+
+html[data-design='b'] .ach-back::after {
+  height: 4px;
+  box-shadow: 0 0 18px var(--ach-accent, var(--ies-amber));
+}
+
+html[data-design='b'] .arch-stat-val {
+  background: linear-gradient(180deg, #f5b26a 0%, var(--ies-copper) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-design='b'] .archive-headline {
+  text-shadow: 0 0 40px rgba(94, 234, 212, 0.35);
+}

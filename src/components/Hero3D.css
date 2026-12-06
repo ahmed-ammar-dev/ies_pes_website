@@ -19,6 +19,7 @@
   z-index: 2;
   height: 100vh;
   height: 100svh;
+  height: 100lvh;
   overflow: hidden;
   background: #06090d;
 }
@@ -87,6 +88,7 @@
       rgba(232, 119, 34, 0.34) 100%);
   filter: blur(44px);
   animation: raysDrift 7.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .eq-ambient-particles {
@@ -150,6 +152,7 @@
       rgba(18, 137, 204, 0.45));
   filter: blur(18px);
   animation: plasmaSwirl 14s linear infinite;
+  will-change: transform;
 }
 
 .eq-sphere-sheen {
@@ -183,7 +186,7 @@
 .hero3d-eq-overlay {
   position: absolute;
   left: clamp(20px, 5vw, 72px);
-  bottom: clamp(32px, 7vh, 72px);
+  bottom: calc(clamp(32px, 7vh, 72px) + var(--bar-gap));
   z-index: 6;
   max-width: 540px;
   pointer-events: none;

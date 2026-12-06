@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { ACHIEVEMENTS, ACHIEVEMENTS_COVER_IMAGE } from '../data/chapterData';
 import { SplitText } from './reactbits/SplitText';
 import { SpotlightCard } from './reactbits/SpotlightCard';
+import { sized } from '../lib/img';
 import './AchievementsFlip.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -183,7 +184,7 @@ export function AchievementsFlip({ reducedMotion }: AchievementsFlipProps) {
                   {item.image && (
                     <div
                       className="ach-back-bg"
-                      style={{ backgroundImage: `url("${item.image}")` }}
+                      style={{ backgroundImage: `url("${encodeURI(sized(item.image, 960))}")` }}
                       aria-hidden="true"
                     />
                   )}

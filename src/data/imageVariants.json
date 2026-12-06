@@ -1,0 +1,550 @@
+{
+"/images/chapter-sphere.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/electrospark.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/hand-right.webp": {
+"v": [
+480
+],
+"w": 694
+},
+"/images/iso-pattern.webp": {
+"v": [
+480
+],
+"w": 602
+},
+"/images/pespes.webp": {
+"v": [
+480,
+960
+],
+"w": 1604
+},
+"/images/real/events/Blood donation.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/Data Science Bootcamp collectif photo.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/Data Science bootcamp.webp": {
+"v": [
+480,
+960
+],
+"w": 2000
+},
+"/images/real/events/Education week.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/HPSBC.webp": {
+"v": [
+480,
+960
+],
+"w": 2000
+},
+"/images/real/events/IES Day 2025.webp": {
+"v": [
+480,
+960
+],
+"w": 2000
+},
+"/images/real/events/IES Hubs and Nodes.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/IOT Bootcamp announcement.webp": {
+"v": [
+480,
+960
+],
+"w": 2000
+},
+"/images/real/events/IoT Bootcamp.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/PES Day Celebration collectif photo.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/PES Day Celebration.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/PES Day Webinar.webp": {
+"v": [
+480,
+960
+],
+"w": 1500
+},
+"/images/real/events/PES Kids.webp": {
+"v": [
+480,
+960
+],
+"w": 2048
+},
+"/images/real/events/ai-hands-on-session.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/award-hpsbc-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/award-hubs-nodes-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/award-media-event-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/award-video-contest-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/e-mobility-session.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/electrospark.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/ev-charging-webinar.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/ieeeday-interview-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/iesday-arvr-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/iesday-celebration-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/iesday-keynote-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/iesday-school-visit-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/iesday-siaf-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/industrial-visit-sna.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/integration-days-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/opening-ceremony-2025.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/opening-ceremony-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/pes-day-school-visit.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/pic-a10.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a2.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a3.webp": {
+"v": [
+480
+],
+"w": 704
+},
+"/images/real/events/pic-a4.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a5.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a6.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a7.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a8.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/pic-a9.webp": {
+"v": [
+480
+],
+"w": 760
+},
+"/images/real/events/powerwise-poster-lg.webp": {
+"v": [
+480,
+960
+],
+"w": 1600
+},
+"/images/real/events/ramadhan session 1.webp": {
+"v": [
+480,
+960
+],
+"w": 2000
+},
+"/images/real/events/ramadhan session 2.webp": {
+"v": [
+480
+],
+"w": 704
+},
+"/images/real/events/smart-grids-conference.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/events/student-research-papers.webp": {
+"v": [
+480
+],
+"w": 1024
+},
+"/images/real/gallery/4eb18558-275b-4d15-85e0-67fe3fe01f01.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/5.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/567fa5b9-099b-4ae4-89ac-ddfa09b0c15a.webp": {
+"v": [
+480,
+960
+],
+"w": 1914
+},
+"/images/real/gallery/584126743_1520134096146576_8902249983508076169_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1917
+},
+"/images/real/gallery/641264975_934354019108068_3270707653847432823_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/653876052_934434192616646_3895174773676996645_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/660969915_946890568037675_690082465812261303_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/669404690_1333045965522389_4440509607318966935_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/671445052_956757707050961_2697966016470902592_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/672672783_964600479252166_6156997887022054634_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/686941858_1349969373830048_3220514673823439234_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/687553670_1349969163830069_6646014362261126366_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/687845811_1349970333829952_2396497269836007588_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/688259064_1349970433829942_1057809420916966095_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/689067023_972255822167816_455682111462387503_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/6b563770-26cb-4941-bf2a-92ad72d9e08f.webp": {
+"v": [
+480,
+960
+],
+"w": 1450
+},
+"/images/real/gallery/761669511_122289843080035267_3169117650088965039_n.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/Screenshot 2026-08-27 122725.webp": {
+"v": [
+480,
+960
+],
+"w": 1232
+},
+"/images/real/gallery/Screenshot 2026-08-27 150753.webp": {
+"v": [
+480,
+960
+],
+"w": 1917
+},
+"/images/real/gallery/Screenshot 2026-08-27 183752.webp": {
+"v": [
+480,
+960
+],
+"w": 1755
+},
+"/images/real/gallery/Screenshot 2026-08-28 133326.webp": {
+"v": [
+480,
+960
+],
+"w": 1480
+},
+"/images/real/gallery/ahmedd.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/eyaael.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/ghaziii.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/hbcp10.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/idriss.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/malekk.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+},
+"/images/real/gallery/pic-w1.webp": {
+"v": [
+480
+],
+"w": 640
+},
+"/images/real/gallery/pic-w2.webp": {
+"v": [
+480
+],
+"w": 640
+},
+"/images/real/gallery/pic-w3.webp": {
+"v": [
+480
+],
+"w": 640
+},
+"/images/real/gallery/rahmaa.webp": {
+"v": [
+480,
+960
+],
+"w": 1920
+}
+}
